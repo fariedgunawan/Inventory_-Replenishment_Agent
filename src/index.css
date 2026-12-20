@@ -1,0 +1,402 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/* ==========================================================================
+   1. Default Tone: Botanical Forest (forest) — Balanced Linen, Forest, Gold & Coral
+   ========================================================================== */
+:root,
+[data-tone="forest"] {
+  --bjork-bg: #f5f0e6;
+  --bjork-surface: #fcfaf5;
+  --bjork-surface-muted: rgba(245, 240, 230, 0.94);
+  --bjork-surface-hover: #ede6d8;
+  --bjork-surface-active: #e4dbc9;
+  --bjork-panel: #efe9dc;
+  --bjork-menu: rgba(252, 250, 245, 0.98);
+  --bjork-field: rgba(252, 250, 245, 0.96);
+  --bjork-field-muted: rgba(239, 233, 220, 0.84);
+  --bjork-field-inset: rgba(228, 219, 201, 0.65);
+  --bjork-error-bg: #f9ebe8;
+  --bjork-text: #1c2822;
+  --bjork-text-strong: rgba(28, 40, 34, 0.92);
+  --bjork-text-medium: rgba(28, 40, 34, 0.76);
+  --bjork-text-muted: rgba(28, 40, 34, 0.6);
+  --bjork-text-soft: #6e7863;
+  --bjork-text-faint: rgba(110, 120, 99, 0.34);
+  --bjork-inverted-text: #f5f0e6;
+  --bjork-border: #e4dccb;
+  --bjork-border-muted: #ede7da;
+  --bjork-border-strong: #c8b48a;
+  --bjork-thumb: #7f8c6a;
+  --bjork-track: #e4dccb;
+  --bjork-accent: #1e3b2f;
+  --bjork-accent-hover: #295040;
+  --bjork-accent-soft: rgba(30, 59, 47, 0.11);
+  --bjork-accent-muted: rgba(200, 180, 138, 0.42);
+  --bjork-accent-foreground: #1e3b2f;
+
+  /* Varied multi-tone accents so UI isn't monochrome */
+  --bjork-tone-1: #1e3b2f;
+  --bjork-tone-1-soft: rgba(30, 59, 47, 0.12);
+  --bjork-tone-2: #9c7834;
+  --bjork-tone-2-soft: rgba(200, 180, 138, 0.34);
+  --bjork-tone-3: #b84a39;
+  --bjork-tone-3-soft: rgba(184, 74, 57, 0.14);
+  --bjork-tone-4: #5f6f4e;
+  --bjork-tone-4-soft: rgba(127, 140, 106, 0.24);
+
+  --bjork-shadow-surface: inset 0 7px 14px rgba(28, 40, 34, 0.025), inset 0 0.5px 0.5px rgba(255, 255, 255, 0.9), 0 12px 22px -10px rgba(28, 40, 34, 0.09);
+  --bjork-shadow-soft: inset 0 1px 0 rgba(28, 40, 34, 0.04), inset 0 0.5px 0.5px rgba(255, 255, 255, 0.85);
+  --bjork-shadow-panel: inset 0 1px 0 rgba(28, 40, 34, 0.03), 0 16px 34px -26px rgba(28, 40, 34, 0.18);
+  --bjork-shadow-menu: inset 0 1px 0 rgba(28, 40, 34, 0.04), 0 20px 40px -22px rgba(28, 40, 34, 0.22);
+  --bjork-shadow-inset: inset 0 1px 8px rgba(28, 40, 34, 0.09), inset 0 0.5px 0.5px rgba(255, 255, 255, 0.7);
+  --bjork-ring-offset: #f5f0e6;
+}
+
+.dark,
+.dark[data-tone="forest"] {
+  --bjork-bg: #121815;
+  --bjork-surface: #18211d;
+  --bjork-surface-muted: rgba(24, 33, 29, 0.92);
+  --bjork-surface-hover: #1f2b26;
+  --bjork-surface-active: #273630;
+  --bjork-panel: #141c18;
+  --bjork-menu: rgba(24, 33, 29, 0.98);
+  --bjork-field: rgba(24, 33, 29, 0.95);
+  --bjork-field-muted: rgba(24, 33, 29, 0.65);
+  --bjork-field-inset: rgba(14, 19, 17, 0.82);
+  --bjork-error-bg: #2b1d1b;
+  --bjork-text: #f5f0e6;
+  --bjork-text-strong: rgba(245, 240, 230, 0.92);
+  --bjork-text-medium: rgba(245, 240, 230, 0.78);
+  --bjork-text-muted: rgba(245, 240, 230, 0.62);
+  --bjork-text-soft: #9aa689;
+  --bjork-text-faint: rgba(200, 180, 138, 0.26);
+  --bjork-inverted-text: #121815;
+  --bjork-border: #26342e;
+  --bjork-border-muted: #1e2924;
+  --bjork-border-strong: #7f8c6a;
+  --bjork-thumb: #c8b48a;
+  --bjork-track: #121815;
+  --bjork-accent: #c8b48a;
+  --bjork-accent-hover: #d8c7a3;
+  --bjork-accent-soft: rgba(200, 180, 138, 0.16);
+  --bjork-accent-muted: rgba(200, 180, 138, 0.28);
+  --bjork-accent-foreground: #f5f0e6;
+
+  --bjork-tone-1: #8ab89f;
+  --bjork-tone-1-soft: rgba(138, 184, 159, 0.16);
+  --bjork-tone-2: #d9be86;
+  --bjork-tone-2-soft: rgba(217, 190, 134, 0.18);
+  --bjork-tone-3: #e07a68;
+  --bjork-tone-3-soft: rgba(224, 122, 104, 0.18);
+  --bjork-tone-4: #a4b48b;
+  --bjork-tone-4-soft: rgba(164, 180, 139, 0.18);
+
+  --bjork-shadow-surface: inset 0 7px 14px rgba(245, 240, 230, 0.025), 0 14px 22px -8px rgba(0, 0, 0, 0.55);
+  --bjork-shadow-soft: inset 0 1px 0 rgba(245, 240, 230, 0.05);
+  --bjork-shadow-panel: inset 0 1px 0 rgba(245, 240, 230, 0.04), 0 18px 36px -28px rgba(0, 0, 0, 0.85);
+  --bjork-shadow-menu: inset 0 1px 0 rgba(245, 240, 230, 0.06), 0 22px 42px -22px rgba(0, 0, 0, 0.9);
+  --bjork-shadow-inset: inset 0 1px 10px rgba(0, 0, 0, 0.5);
+  --bjork-ring-offset: #121815;
+}
+
+/* ==========================================================================
+   2. Tone: Midnight Rose (midnight) — Indigo, Dusty Rose, Teal & Amber
+   ========================================================================== */
+[data-tone="midnight"] {
+  --bjork-bg: #f4f0eb;
+  --bjork-surface: #fbf9f7;
+  --bjork-surface-hover: #ebe4dc;
+  --bjork-surface-active: #e3d9cf;
+  --bjork-panel: #efe9e2;
+  --bjork-menu: rgba(251, 249, 247, 0.98);
+  --bjork-field: rgba(251, 249, 247, 0.96);
+  --bjork-field-inset: rgba(227, 217, 207, 0.65);
+  --bjork-text: #1a1d46;
+  --bjork-text-strong: rgba(26, 29, 70, 0.92);
+  --bjork-text-medium: #3b3b5e;
+  --bjork-text-muted: rgba(59, 59, 94, 0.76);
+  --bjork-text-soft: rgba(59, 59, 94, 0.58);
+  --bjork-text-faint: rgba(59, 59, 94, 0.26);
+  --bjork-inverted-text: #f4f0eb;
+  --bjork-border: #e4dcd4;
+  --bjork-border-muted: #ece6df;
+  --bjork-border-strong: #d5b0b0;
+  --bjork-accent: #3b3b5e;
+  --bjork-accent-hover: #1a1d46;
+  --bjork-accent-soft: rgba(213, 176, 176, 0.34);
+  --bjork-accent-muted: rgba(213, 176, 176, 0.54);
+  --bjork-ring-offset: #f4f0eb;
+
+  --bjork-tone-1: #3b3b5e;
+  --bjork-tone-1-soft: rgba(59, 59, 94, 0.12);
+  --bjork-tone-2: #267365;
+  --bjork-tone-2-soft: rgba(38, 115, 101, 0.14);
+  --bjork-tone-3: #b3475c;
+  --bjork-tone-3-soft: rgba(213, 176, 176, 0.4);
+  --bjork-tone-4: #a86b2d;
+  --bjork-tone-4-soft: rgba(168, 107, 45, 0.15);
+}
+
+.dark[data-tone="midnight"] {
+  --bjork-bg: #121328;
+  --bjork-surface: #191b38;
+  --bjork-surface-hover: #22254a;
+  --bjork-surface-active: #2b2f5c;
+  --bjork-panel: #151730;
+  --bjork-menu: rgba(25, 27, 56, 0.98);
+  --bjork-field: rgba(25, 27, 56, 0.95);
+  --bjork-field-inset: rgba(13, 14, 32, 0.8);
+  --bjork-text: #f4f0eb;
+  --bjork-text-strong: rgba(244, 240, 235, 0.92);
+  --bjork-text-medium: rgba(244, 240, 235, 0.78);
+  --bjork-text-muted: rgba(244, 240, 235, 0.62);
+  --bjork-text-soft: rgba(213, 176, 176, 0.75);
+  --bjork-text-faint: rgba(244, 240, 235, 0.22);
+  --bjork-inverted-text: #121328;
+  --bjork-border: #292c54;
+  --bjork-border-muted: #212446;
+  --bjork-border-strong: #535380;
+  --bjork-accent: #d5b0b0;
+  --bjork-accent-hover: #e3c6c6;
+  --bjork-accent-soft: rgba(213, 176, 176, 0.16);
+  --bjork-accent-muted: rgba(213, 176, 176, 0.28);
+  --bjork-ring-offset: #121328;
+
+  --bjork-tone-1: #9ba0e8;
+  --bjork-tone-1-soft: rgba(155, 160, 232, 0.18);
+  --bjork-tone-2: #6bc4b3;
+  --bjork-tone-2-soft: rgba(107, 196, 179, 0.18);
+  --bjork-tone-3: #e39aa5;
+  --bjork-tone-3-soft: rgba(227, 154, 165, 0.18);
+  --bjork-tone-4: #e0b275;
+  --bjork-tone-4-soft: rgba(224, 178, 117, 0.18);
+}
+
+/* ==========================================================================
+   3. Tone: Terracotta Sand (terracotta) — Warm Clay, Ochre, Olive & Espresso
+   ========================================================================== */
+[data-tone="terracotta"] {
+  --bjork-bg: #f7f3ea;
+  --bjork-surface: #fffcf6;
+  --bjork-surface-hover: #f3ece0;
+  --bjork-surface-active: #ebe1d1;
+  --bjork-panel: #f5efe3;
+  --bjork-menu: rgba(255, 252, 246, 0.98);
+  --bjork-field: rgba(255, 252, 246, 0.96);
+  --bjork-field-inset: rgba(235, 225, 209, 0.7);
+  --bjork-text: #221b17;
+  --bjork-text-strong: rgba(34, 27, 23, 0.92);
+  --bjork-text-medium: rgba(34, 27, 23, 0.74);
+  --bjork-text-muted: rgba(34, 27, 23, 0.58);
+  --bjork-text-soft: rgba(34, 27, 23, 0.46);
+  --bjork-text-faint: rgba(34, 27, 23, 0.22);
+  --bjork-inverted-text: #fff8f0;
+  --bjork-border: #eadfce;
+  --bjork-border-muted: #f2eadc;
+  --bjork-border-strong: #dccbb3;
+  --bjork-accent: #d96b34;
+  --bjork-accent-hover: #bf5926;
+  --bjork-accent-soft: rgba(217, 107, 52, 0.13);
+  --bjork-accent-muted: rgba(217, 107, 52, 0.24);
+  --bjork-ring-offset: #f7f3ea;
+
+  --bjork-tone-1: #d96b34;
+  --bjork-tone-1-soft: rgba(217, 107, 52, 0.14);
+  --bjork-tone-2: #2f7359;
+  --bjork-tone-2-soft: rgba(47, 115, 89, 0.14);
+  --bjork-tone-3: #c43c35;
+  --bjork-tone-3-soft: rgba(196, 60, 53, 0.14);
+  --bjork-tone-4: #9e7224;
+  --bjork-tone-4-soft: rgba(158, 114, 36, 0.15);
+}
+
+.dark[data-tone="terracotta"] {
+  --bjork-bg: #141210;
+  --bjork-surface: #1c1917;
+  --bjork-surface-hover: #25211e;
+  --bjork-surface-active: #2f2a26;
+  --bjork-panel: #171412;
+  --bjork-menu: rgba(28, 25, 23, 0.98);
+  --bjork-field: rgba(28, 25, 23, 0.95);
+  --bjork-field-inset: rgba(14, 12, 10, 0.8);
+  --bjork-text: #f3ede4;
+  --bjork-text-strong: rgba(243, 237, 228, 0.92);
+  --bjork-text-medium: rgba(243, 237, 228, 0.76);
+  --bjork-text-muted: rgba(243, 237, 228, 0.6);
+  --bjork-text-soft: rgba(243, 237, 228, 0.44);
+  --bjork-text-faint: rgba(243, 237, 228, 0.22);
+  --bjork-inverted-text: #141210;
+  --bjork-border: #2c2622;
+  --bjork-border-muted: #241f1c;
+  --bjork-border-strong: #453b34;
+  --bjork-accent: #ec7d43;
+  --bjork-accent-hover: #f29563;
+  --bjork-accent-soft: rgba(236, 125, 67, 0.16);
+  --bjork-accent-muted: rgba(236, 125, 67, 0.28);
+  --bjork-ring-offset: #141210;
+
+  --bjork-tone-1: #ec7d43;
+  --bjork-tone-1-soft: rgba(236, 125, 67, 0.18);
+  --bjork-tone-2: #65b896;
+  --bjork-tone-2-soft: rgba(101, 184, 150, 0.18);
+  --bjork-tone-3: #e86f68;
+  --bjork-tone-3-soft: rgba(232, 111, 104, 0.18);
+  --bjork-tone-4: #deb057;
+  --bjork-tone-4-soft: rgba(222, 176, 87, 0.18);
+}
+
+/* ==========================================================================
+   4. Tone: Nordic Shelf (nordic) — Cool Slate, Royal Blue, Shelf Gold & Emerald
+   ========================================================================== */
+[data-tone="nordic"] {
+  --bjork-bg: #f1f3f6;
+  --bjork-surface: #ffffff;
+  --bjork-surface-hover: #e8ecf2;
+  --bjork-surface-active: #dfe5ee;
+  --bjork-panel: #eceff4;
+  --bjork-menu: rgba(255, 255, 255, 0.98);
+  --bjork-field: rgba(255, 255, 255, 0.96);
+  --bjork-field-inset: rgba(223, 229, 238, 0.72);
+  --bjork-text: #172033;
+  --bjork-text-strong: rgba(23, 32, 51, 0.92);
+  --bjork-text-medium: rgba(23, 32, 51, 0.76);
+  --bjork-text-muted: #5e6779;
+  --bjork-text-soft: #758096;
+  --bjork-text-faint: rgba(94, 103, 121, 0.28);
+  --bjork-inverted-text: #ffffff;
+  --bjork-border: #dde1e8;
+  --bjork-border-muted: #e7ebf0;
+  --bjork-border-strong: #c5cdd9;
+  --bjork-accent: #2f5bd3;
+  --bjork-accent-hover: #2247ad;
+  --bjork-accent-soft: rgba(47, 91, 211, 0.11);
+  --bjork-accent-muted: rgba(47, 91, 211, 0.22);
+  --bjork-ring-offset: #f1f3f6;
+
+  --bjork-tone-1: #2f5bd3;
+  --bjork-tone-1-soft: rgba(47, 91, 211, 0.12);
+  --bjork-tone-2: #1f7a52;
+  --bjork-tone-2-soft: rgba(31, 122, 82, 0.13);
+  --bjork-tone-3: #c4372d;
+  --bjork-tone-3-soft: rgba(196, 55, 45, 0.13);
+  --bjork-tone-4: #9a5b00;
+  --bjork-tone-4-soft: rgba(255, 212, 59, 0.32);
+}
+
+.dark[data-tone="nordic"] {
+  --bjork-bg: #0f1420;
+  --bjork-surface: #161d2e;
+  --bjork-surface-hover: #1d263b;
+  --bjork-surface-active: #25304a;
+  --bjork-panel: #121826;
+  --bjork-menu: rgba(22, 29, 46, 0.98);
+  --bjork-field: rgba(22, 29, 46, 0.95);
+  --bjork-field-inset: rgba(10, 14, 23, 0.8);
+  --bjork-text: #eef2f8;
+  --bjork-text-strong: rgba(238, 242, 248, 0.92);
+  --bjork-text-medium: rgba(238, 242, 248, 0.78);
+  --bjork-text-muted: #98a3b8;
+  --bjork-text-soft: #748099;
+  --bjork-text-faint: rgba(152, 163, 184, 0.25);
+  --bjork-inverted-text: #0f1420;
+  --bjork-border: #253047;
+  --bjork-border-muted: #1d2638;
+  --bjork-border-strong: #374666;
+  --bjork-accent: #668cff;
+  --bjork-accent-hover: #85a4ff;
+  --bjork-accent-soft: rgba(102, 140, 255, 0.16);
+  --bjork-accent-muted: rgba(102, 140, 255, 0.28);
+  --bjork-ring-offset: #0f1420;
+
+  --bjork-tone-1: #668cff;
+  --bjork-tone-1-soft: rgba(102, 140, 255, 0.18);
+  --bjork-tone-2: #4cc38a;
+  --bjork-tone-2-soft: rgba(76, 195, 138, 0.18);
+  --bjork-tone-3: #f06e65;
+  --bjork-tone-3-soft: rgba(240, 110, 101, 0.18);
+  --bjork-tone-4: #ffd43b;
+  --bjork-tone-4-soft: rgba(255, 212, 59, 0.18);
+}
+
+/* ==========================================================================
+   5. Tone: Plum Espresso (espresso) — Warm Stone, Berry Plum, Copper & Sage
+   ========================================================================== */
+[data-tone="espresso"] {
+  --bjork-bg: #f5f1ee;
+  --bjork-surface: #fcfaf8;
+  --bjork-surface-hover: #ece4df;
+  --bjork-surface-active: #e3d8d1;
+  --bjork-panel: #efe9e4;
+  --bjork-menu: rgba(252, 250, 248, 0.98);
+  --bjork-field: rgba(252, 250, 248, 0.96);
+  --bjork-field-inset: rgba(227, 216, 209, 0.68);
+  --bjork-text: #2a1d24;
+  --bjork-text-strong: rgba(42, 29, 36, 0.92);
+  --bjork-text-medium: rgba(42, 29, 36, 0.76);
+  --bjork-text-muted: rgba(42, 29, 36, 0.6);
+  --bjork-text-soft: #7d6872;
+  --bjork-text-faint: rgba(125, 104, 114, 0.28);
+  --bjork-inverted-text: #fcfaf8;
+  --bjork-border: #e5dad4;
+  --bjork-border-muted: #eee6e1;
+  --bjork-border-strong: #cfb5a8;
+  --bjork-accent: #7e3f58;
+  --bjork-accent-hover: #632f44;
+  --bjork-accent-soft: rgba(126, 63, 88, 0.12);
+  --bjork-accent-muted: rgba(126, 63, 88, 0.24);
+  --bjork-ring-offset: #f5f1ee;
+
+  --bjork-tone-1: #7e3f58;
+  --bjork-tone-1-soft: rgba(126, 63, 88, 0.13);
+  --bjork-tone-2: #3d7068;
+  --bjork-tone-2-soft: rgba(61, 112, 104, 0.14);
+  --bjork-tone-3: #bd4738;
+  --bjork-tone-3-soft: rgba(189, 71, 56, 0.14);
+  --bjork-tone-4: #a66a38;
+  --bjork-tone-4-soft: rgba(166, 106, 56, 0.15);
+}
+
+.dark[data-tone="espresso"] {
+  --bjork-bg: #171215;
+  --bjork-surface: #211a1e;
+  --bjork-surface-hover: #2b2227;
+  --bjork-surface-active: #362b31;
+  --bjork-panel: #1b1518;
+  --bjork-menu: rgba(33, 26, 30, 0.98);
+  --bjork-field: rgba(33, 26, 30, 0.95);
+  --bjork-field-inset: rgba(16, 12, 14, 0.82);
+  --bjork-text: #f5efec;
+  --bjork-text-strong: rgba(245, 239, 236, 0.92);
+  --bjork-text-medium: rgba(245, 239, 236, 0.78);
+  --bjork-text-muted: rgba(245, 239, 236, 0.62);
+  --bjork-text-soft: #b39ca6;
+  --bjork-text-faint: rgba(179, 156, 166, 0.25);
+  --bjork-inverted-text: #171215;
+  --bjork-border: #33282e;
+  --bjork-border-muted: #292025;
+  --bjork-border-strong: #523e48;
+  --bjork-accent: #d8a0b4;
+  --bjork-accent-hover: #e4b6c6;
+  --bjork-accent-soft: rgba(216, 160, 180, 0.16);
+  --bjork-accent-muted: rgba(216, 160, 180, 0.28);
+  --bjork-ring-offset: #171215;
+
+  --bjork-tone-1: #d8a0b4;
+  --bjork-tone-1-soft: rgba(216, 160, 180, 0.18);
+  --bjork-tone-2: #6fc2b4;
+  --bjork-tone-2-soft: rgba(111, 194, 180, 0.18);
+  --bjork-tone-3: #e87a6d;
+  --bjork-tone-3-soft: rgba(232, 122, 109, 0.18);
+  --bjork-tone-4: #deb083;
+  --bjork-tone-4-soft: rgba(222, 176, 131, 0.18);
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
