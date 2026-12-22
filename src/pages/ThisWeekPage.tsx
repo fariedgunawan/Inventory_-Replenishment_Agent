@@ -7,7 +7,6 @@ import {
   ArrowRight,
   Clock,
   DollarSign,
-  Download,
   Loader2,
   RefreshCw,
   RotateCcw,
