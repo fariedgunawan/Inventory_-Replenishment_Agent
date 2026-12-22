@@ -14,6 +14,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { ApiError } from "@/lib/api";
+import { useApiReady } from "@/hooks/useApiReady";
 import {
   DriversChart,
   ForecastChart,
@@ -26,6 +27,8 @@ import {
   type SkuStatusResponse,
 } from "@/services/skuDetailService";
 import type { SkuStatus } from "@/services/skusService";
+import type { WhatIfPrefill } from "@/services/whatIfService";
+import type { AskProductContext } from "@/services/askService";
 
 const RISK_LINE = 0.2;
 
@@ -74,11 +77,15 @@ export function ProductDetailPage({
   onBack,
   onSelectSku,
   onNavigate,
+  onOpenWhatIf,
+  onOpenAsk,
 }: {
   sku?: string;
   onBack?: () => void;
   onSelectSku?: (nextSku: string) => void;
   onNavigate?: (pageId: string) => void;
+  onOpenWhatIf?: (prefill: WhatIfPrefill) => void;
+  onOpenAsk?: (context: AskProductContext) => void;
 }) {
   const [statusData, setStatusData] = useState<SkuStatusResponse | null>(null);
   const [forecastData, setForecastData] =
@@ -95,52 +102,62 @@ export function ProductDetailPage({
   const [jumpInput, setJumpInput] = useState("");
   const [showNumbers, setShowNumbers] = useState(false);
 
+  const fetchAll = useCallback((targetSku: string, signal?: AbortSignal) => {
+    Promise.all([
+      skuDetailService.getStatus(targetSku, signal),
+      skuDetailService.getForecast(targetSku, signal),
+      skuDetailService.getExplain(targetSku, signal),
+    ])
+      .then(([statusRes, forecastRes, explainRes]) => {
+        setError(null);
+        setStatusData(statusRes);
+        setForecastData(forecastRes);
+        setExplainData(explainRes);
+        setLoading(false);
+      })
+      .catch((err: unknown) => {
+        if (axios.isCancel(err)) return;
+        if (err instanceof ApiError) {
+          const message =
+            err.status === 429
+              ? "Too many requests, try again in a minute."
+              : err.message;
+          const suggestions = Array.isArray(err.suggestions)
+            ? err.suggestions.filter((s): s is string => typeof s === "string")
+            : undefined;
+          setError({ message, suggestions });
+        } else {
+          setError({
+            message:
+              err instanceof Error
+                ? err.message
+                : "Can't reach the data server",
+          });
+        }
+        setLoading(false);
+      });
+  }, []);
+
   const loadAll = useCallback(
     (targetSku: string, signal?: AbortSignal) => {
       setLoading(true);
       setError(null);
-
-      Promise.all([
-        skuDetailService.getStatus(targetSku, signal),
-        skuDetailService.getForecast(targetSku, signal),
-        skuDetailService.getExplain(targetSku, signal),
-      ])
-        .then(([statusRes, forecastRes, explainRes]) => {
-          setStatusData(statusRes);
-          setForecastData(forecastRes);
-          setExplainData(explainRes);
-          setLoading(false);
-        })
-        .catch((err: unknown) => {
-          if (axios.isCancel(err)) return;
-          if (err instanceof ApiError) {
-            const message =
-              err.status === 429
-                ? "Too many requests, try again in a minute."
-                : err.message;
-            const suggestions = Array.isArray(err.suggestions)
-              ? err.suggestions.filter((s): s is string => typeof s === "string")
-              : undefined;
-            setError({ message, suggestions });
-          } else {
-            setError({
-              message:
-                err instanceof Error
-                  ? err.message
-                  : "Can't reach the data server",
-            });
-          }
-          setLoading(false);
-        });
+      fetchAll(targetSku, signal);
     },
-    [],
+    [fetchAll],
   );
 
   useEffect(() => {
     const controller = new AbortController();
-    loadAll(sku, controller.signal);
+    fetchAll(sku, controller.signal);
     return () => controller.abort();
-  }, [sku, loadAll]);
+  }, [sku, fetchAll]);
+
+  useApiReady(() => {
+    if (error) {
+      loadAll(sku);
+    }
+  }, Boolean(error));
 
   const info = statusData?.sku;
   const riskProb = info?.max_stockout_probability_before_next_delivery ?? 0;
@@ -403,7 +420,24 @@ export function ProductDetailPage({
                             </Button>
                             <Button
                               slot="close"
-                              onPress={() => onNavigate?.("what-if")}
+                              onPress={() => {
+                                if (onOpenWhatIf) {
+                                  const isDeferred =
+                                    info.status ===
+                                    "below reorder point, order deferred (budget or storage)";
+                                  onOpenWhatIf({
+                                    mode: isDeferred ? "optimize" : "scenario",
+                                    sid: info.sid,
+                                    store_nbr: info.store_nbr,
+                                    family: info.family,
+                                    supplier: info.supplier,
+                                    lead_time_delta_weeks: 2,
+                                    demand_shock_pct: 0,
+                                  });
+                                } else {
+                                  onNavigate?.("what-if");
+                                }
+                              }}
                             >
                               Simulate in What if
                             </Button>
@@ -417,7 +451,21 @@ export function ProductDetailPage({
                 <Button
                   size="md"
                   variant="secondary"
-                  onPress={() => onNavigate?.("what-if")}
+                  onPress={() => {
+                    if (onOpenWhatIf) {
+                      onOpenWhatIf({
+                        mode: "scenario",
+                        sid: info?.sid ?? sku,
+                        store_nbr: info?.store_nbr,
+                        family: info?.family,
+                        supplier: info?.supplier,
+                        lead_time_delta_weeks: 2,
+                        demand_shock_pct: 0,
+                      });
+                    } else {
+                      onNavigate?.("what-if");
+                    }
+                  }}
                 >
                   <SlidersHorizontal className="size-3.5" />
                   What if supplier is late
@@ -425,7 +473,18 @@ export function ProductDetailPage({
                 <Button
                   size="md"
                   variant="secondary"
-                  onPress={() => onNavigate?.("ask")}
+                  onPress={() => {
+                    if (onOpenAsk) {
+                      onOpenAsk({
+                        sid: info?.sid ?? sku,
+                        store_nbr: info?.store_nbr,
+                        family: info?.family,
+                        supplier: info?.supplier,
+                      });
+                    } else {
+                      onNavigate?.("ask");
+                    }
+                  }}
                 >
                   <MessageSquare className="size-3.5" />
                   Ask about this product

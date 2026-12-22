@@ -33,6 +33,7 @@ import {
 } from "@/components/this-week/ThisWeekCharts";
 import { cn } from "@/lib/utils";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useApiReady } from "@/hooks/useApiReady";
 
 const PAGE_SIZE = 5;
 
@@ -179,6 +180,14 @@ export function ThisWeekPage({
     return () => controller.abort();
   }, [loadSkus]);
 
+  useApiReady(
+    () => {
+      if (error) loadOverview();
+      if (skusError) loadSkus();
+    },
+    Boolean(error || skusError),
+  );
+
   useEffect(() => {
     if (prevSearchRef.current !== debouncedSearch) {
       prevSearchRef.current = debouncedSearch;
@@ -282,12 +291,6 @@ export function ThisWeekPage({
               Your weekly view of stock pressure, purchase orders, and the items
               that need a decision today.
             </p>
-            <div className="export-button shrink-0">
-              <Button size="lg" variant="secondary">
-                <Download className="size-4" />
-                Export view
-              </Button>
-            </div>
           </div>
         </div>
       </div>
@@ -545,10 +548,16 @@ export function ThisWeekPage({
                 <table className="w-full border-collapse text-left text-sm">
                   <thead>
                     <tr className="border-b border-[color:var(--bjork-border)] bg-[var(--bjork-panel)] text-xs uppercase tracking-[0.05em] text-[color:var(--bjork-text)]">
-                      <th scope="col" className="whitespace-nowrap px-5 py-3 font-bold">
+                      <th
+                        scope="col"
+                        className="whitespace-nowrap px-5 py-3 font-bold"
+                      >
                         Product
                       </th>
-                      <th scope="col" className="whitespace-nowrap px-4 py-3 font-bold">
+                      <th
+                        scope="col"
+                        className="whitespace-nowrap px-4 py-3 font-bold"
+                      >
                         Status
                       </th>
                       <th

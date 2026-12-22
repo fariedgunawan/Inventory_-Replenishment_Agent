@@ -25,6 +25,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ServerStatus } from "@/components/ui/ServerStatus";
 
 /* ----------------------------------------------------------------------------------------------------------
  * Types
@@ -599,6 +600,7 @@ export function AppDashboardShell({
         {/* Main bar: scrollable page body */}
         <main className="@container/main min-h-0 flex-1 overflow-y-auto overscroll-contain">
           <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-4 pb-12 pt-6 @3xl:gap-7 @3xl:px-8 @3xl:pt-8">
+            <ServerStatus />
             {children}
           </div>
         </main>

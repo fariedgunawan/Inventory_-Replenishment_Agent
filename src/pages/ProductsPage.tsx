@@ -20,6 +20,7 @@ import {
 import { ApiError } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useApiReady } from "@/hooks/useApiReady";
 import {
   overviewService,
   type OverviewResponse,
@@ -188,6 +189,18 @@ export function ProductsPage({
       .catch(() => {});
     return () => controller.abort();
   }, []);
+
+  useApiReady(() => {
+    if (!overview) {
+      overviewService
+        .getOverview()
+        .then((res) => setOverview(res))
+        .catch(() => {});
+    }
+    if (error) {
+      fetchPage();
+    }
+  }, Boolean(error || !overview));
 
   // Close filter popover on outside click / Escape
   useEffect(() => {
